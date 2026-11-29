@@ -42,6 +42,10 @@ public class GameBootstrap : MonoBehaviour
         hud.Setup(session);
 
         Camera camera = Camera.main;
+        camera.orthographic = false; // the default scene camera may be orthographic
+        camera.fieldOfView = 60f;
+        camera.nearClipPlane = 0.3f;
+        camera.farClipPlane = 600f;
         cameraRig = camera.gameObject.AddComponent<ThirdPersonCamera>();
 
         Build(fixedSeed != 0 ? fixedSeed : NewSeed());
@@ -133,6 +137,7 @@ public class GameBootstrap : MonoBehaviour
         player.transform.SetParent(parent);
         var controller = player.AddComponent<PlayerController>();
         controller.CameraTransform = cameraRig.transform;
+        controller.Ground = terrain;
         controller.AreaHalfSize = world.worldSize / 2f - mapper.CellSize;
         controller.RespawnPoint = Ground(plan.Start) + Vector3.up * PlayerDropHeight;
         controller.Teleport(controller.RespawnPoint);

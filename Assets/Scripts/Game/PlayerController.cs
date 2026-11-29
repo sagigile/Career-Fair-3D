@@ -20,6 +20,10 @@ public class PlayerController : MonoBehaviour
 
     public Vector3 RespawnPoint { get; set; }
 
+    // The terrain under the player. If physics ever lets the player sink below its surface (for example
+    // in the first frames, before the terrain collider is ready), the player is lifted back onto it.
+    public Terrain Ground { get; set; }
+
     // While false (for example after the round ended) the player does not move.
     public bool CanMove { get; set; } = true;
 
@@ -51,6 +55,7 @@ public class PlayerController : MonoBehaviour
         controller.Move(move * Time.deltaTime);
 
         TurnToward(move);
+        StayAboveGround();
         KeepInsideArea();
     }
 
@@ -79,6 +84,21 @@ public class PlayerController : MonoBehaviour
 
         Quaternion target = Quaternion.LookRotation(flat);
         transform.rotation = Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
+    }
+
+    private void StayAboveGround()
+    {
+        if (Ground == null)
+        {
+            return;
+        }
+
+        Vector3 position = transform.position;
+        float surface = Ground.SampleHeight(position) + Ground.transform.position.y;
+        if (position.y < surface)
+        {
+            Teleport(new Vector3(position.x, surface + 0.05f, position.z));
+        }
     }
 
     // Mountains at the edge of the world are not a wall, so a player who falls off or leaves the area is put back.
