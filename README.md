@@ -3,7 +3,7 @@
 שלב בעולם תלת-ממדי (טרין, תנועה תלת-ממדית) שנבנה **בנפרד** מהמשחק הראשי [The Next Interview](https://github.com/SagiAdi/The-Next-Interview-Game).
 זה "יריד התעסוקה": המועמד רץ בשטח הררי, אוסף 5 פרויקטים לתיק העבודות ואז מגיע ללוח המשרות לפני שהזמן נגמר. בדרך רודפות אחריו "הסחות דעת" (שלוש דמויות) שמפעילות אותו בכל פעם שהן תופסות אותו - ואז הוא מאבד 10 שניות.
 
-- משחק ב-itch: ITCH_LINK_CAREER_FAIR
+- משחק ב-itch: https://adisagi.itch.io/career-fair-3d
 - המשחק הראשי (2D): https://github.com/SagiAdi/The-Next-Interview-Game
 - משחק ב-itch של המשחק הראשי: https://adisagi.itch.io/thenextinterview
 
